@@ -1,0 +1,59 @@
+# 🚀 Install Apache Spark 3.5.0 on Windows (PowerShell)
+# Run this script as Administrator in PowerShell
+
+Write-Host "=== Spark 3.5.0 Installer for Windows ==="
+
+# 1️⃣ Prerequisites
+$ErrorActionPreference = "Stop"
+$javaPath = "C:\Program Files\Eclipse Adoptium\jdk-17"
+$sparkVersion = "3.5.0"
+$sparkFile = "spark-$sparkVersion-bin-hadoop3.tgz"
+$sparkDir = "C:\spark\spark-$sparkVersion-bin-hadoop3"
+
+# 2️⃣ Uninstall existing Spark (if any)
+if (Test-Path "C:\spark") {
+    Write-Host "Removing existing Spark installation..."
+    Remove-Item -Recurse -Force "C:\spark"
+}
+
+# 3️⃣ Create Spark directory
+New-Item -ItemType Directory -Force -Path "C:\spark" | Out-Null
+Set-Location "C:\spark"
+
+# 4️⃣ Download Spark 3.5.0
+$sparkUrl = "https://archive.apache.org/dist/spark/spark-$sparkVersion/$sparkFile"
+Write-Host "Downloading Spark $sparkVersion..."
+Invoke-WebRequest -Uri $sparkUrl -OutFile $sparkFile
+
+# 5️⃣ Extract Spark
+Write-Host "Extracting Spark..."
+tar -xzf $sparkFile
+Remove-Item $sparkFile
+
+# 6️⃣ Set Environment Variables
+Write-Host "Configuring environment variables..."
+[System.Environment]::SetEnvironmentVariable("SPARK_HOME", $sparkDir, "Machine")
+[System.Environment]::SetEnvironmentVariable("HADOOP_HOME", $sparkDir, "Machine")
+[System.Environment]::SetEnvironmentVariable("JAVA_HOME", $javaPath, "Machine")
+
+# Add Spark and Hadoop bin to PATH
+$currentPath = [System.Environment]::GetEnvironmentVariable("Path", "Machine")
+if ($currentPath -notlike "*$sparkDir*") {
+    $newPath = "$currentPath;$sparkDir\bin;$sparkDir\sbin"
+    [System.Environment]::SetEnvironmentVariable("Path", $newPath, "Machine")
+}
+
+Write-Host "✅ Environment variables updated!"
+
+# 7️⃣ Verify Installation
+Write-Host "Verifying installation..."
+Start-Sleep -Seconds 3
+$env:SPARK_HOME = $sparkDir
+$env:HADOOP_HOME = $sparkDir
+$env:JAVA_HOME = $javaPath
+$env:Path += ";$sparkDir\bin;$sparkDir\sbin"
+
+Write-Host "Checking Spark version..."
+& "$sparkDir\bin\spark-shell.cmd" --version
+
+Write-Host "`n🎉 Spark 3.5.0 installation complete! Please restart your terminal."

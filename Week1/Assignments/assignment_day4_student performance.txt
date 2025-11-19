@@ -1,0 +1,22 @@
+Perform student performance analysis with syntheic data set using pandas and matplotlib/seaborn
+
+data = {
+    'Student_ID': range(1, num_students + 1),
+    'Gender': np.random.choice(['Male', 'Female'], size=num_students),
+    'Age': np.random.randint(14, 20, size=num_students),
+    'Study_Hours': np.round(np.random.normal(3.5, 1.2, num_students), 1),
+    'Attendance_%': np.round(np.random.normal(85, 10, num_students), 1),
+    'Parental_Education': np.random.choice(['High School', 'Graduate', 'Post Graduate'], size=num_students),
+    'Sports_Participation': np.random.choice(['Yes', 'No'], size=num_students),
+    'Math_Score': np.random.randint(30, 100, size=num_students),
+    'Reading_Score': np.random.randint(35, 100, size=num_students),
+    'Writing_Score': np.random.randint(40, 100, size=num_students),
+}
+
+
+1. Basic Data Inspection
+2. build a visualisation with Study Hours vs Average Score
+3. build visualisation with Attendance vs Average Score
+4. build visualisation with Average Score by Parental Education Level
+5. build visualisation with Average Performance by Gender
+

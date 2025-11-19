@@ -1,0 +1,56 @@
+
+CREATE OR REPLACE TABLE `trim-plexus-396409.hr1_dataset.dim_customer` (
+  customer_id     INT64 NOT NULL,
+  name            STRING,
+  city            STRING,
+  start_date      DATE DEFAULT CURRENT_DATE(),
+  end_date        DATE,
+  is_current      BOOL DEFAULT TRUE
+)
+
+OPTIONS(
+  description = "Slowly Changing Dimension Type 2 table for customer details"
+);
+
+
+INSERT INTO trim-plexus-396409.hr1_dataset.dim_customer (customer_id, name, city, start_date, end_date, is_current)
+VALUES
+  (101, 'Raj',   'Delhi',   '2024-01-01', NULL, TRUE),
+  (102, 'Meera', 'Mumbai',  '2024-01-01', NULL, TRUE),
+  (103, 'Kiran', 'Pune',    '2024-01-01', NULL, TRUE);
+
+
+  select * from trim-plexus-396409.hr1_dataset.dim_customer;
+
+
+
+
+SELECT
+  employee_id,
+  full_name,
+  department,
+  salary,
+  RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS salary_rank
+FROM `trim-plexus-396409.my_dataset.employees`;
+
+-- Find each employee’s salary difference from the department average
+
+SELECT
+  employee_id,
+  full_name,
+  department,
+  salary,
+  AVG(salary) OVER (PARTITION BY department) AS dept_avg_salary,
+  salary - AVG(salary) OVER (PARTITION BY department) AS diff_from_avg
+FROM `trim-plexus-396409.my_dataset.employees`;
+
+-- Cumulative total salary by hire date
+
+SELECT
+  employee_id,
+  full_name,
+  department,
+  hire_date,
+  salary,
+  SUM(salary) OVER (PARTITION BY department ORDER BY hire_date) AS cumulative_salary
+FROM `trim-plexus-396409.my_dataset.employees`;

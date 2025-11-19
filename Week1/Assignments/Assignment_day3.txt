@@ -1,0 +1,12 @@
+write a python script for the below
+
+1.reading last n lines in a file
+
+2. create a list by reading line by line from a file
+
+3. count number of lines in the given file
+
+4. find the lengthy words in a given file.
+
+
+

@@ -1,0 +1,66 @@
+1.Grade Evaluator
+
+Write a Scala program that reads a student’s marks (0–100) and prints:
+
+"A" if marks >= 90
+
+"B" if 75–89
+
+"C" if 60–74
+
+"D" if 40–59
+
+"Fail" if below 40
+
+2.Take an integer input from the user and check if it’s even or odd.
+
+3.Write a program to check whether a given year is a leap year or not.
+
+4.Find the sum of all numbers from 1 to n using a for loop.
+
+5.Print the multiplication table of a number entered by the user.
+
+6.Write a Scala program to reverse a given integer (e.g., 1234 → 4321) using a while loop.
+
+7.Compute the factorial of a given number using a for loop.
+Example:
+Input → 5
+Output → 120
+
+8.Count Digits in a Number
+
+Count how many digits are in a number using a while loop.
+Example:
+Input → 12345
+Output → 5
+
+
+9.Pattern Printing
+
+Print this pattern using nested loops:
+
+*
+**
+***
+****
+*****
+
+10.ATM Simulator
+
+Simulate a simple ATM logic:
+
+Ask for a PIN (say, correct PIN = 1234)
+
+If PIN is correct → Show menu
+
+1. Check Balance
+2. Withdraw
+3. Deposit
+4. Exit
+
+
+Allow user to perform actions until Exit is chosen.
+
+Use a while loop and match expression for menu options.
+
+11.Write a Scala program that prints all prime numbers between 1 and 100 using nested loops.

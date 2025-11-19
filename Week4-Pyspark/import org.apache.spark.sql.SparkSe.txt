@@ -1,0 +1,8 @@
+import org.apache.spark.sql.SparkSession
+
+val spark = SparkSession.builder().appName("Read Parquet Example").master("local[*]").getOrCreate()
+
+val df = spark.read.parquet("C:/SRC_FILES/sample1.parquet")
+
+
+df.printSchema()

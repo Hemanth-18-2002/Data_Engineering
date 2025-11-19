@@ -1,0 +1,57 @@
+Use database demo_db;
+
+
+CREATE OR REPLACE TABLE emp_pipe (
+                                         empid INT,
+                                         employe_name STRING,
+                                         salary STRING,
+                                         commission int,
+                                         deptno int
+                                       );
+
+CREATE OR REPLACE FILE FORMAT csv_format_snowpipe
+TYPE = 'CSV'
+FIELD_OPTIONALLY_ENCLOSED_BY= '"'
+SKIP_HEADER=1
+FIELD_DELIMITER = ','
+RECORD_DELIMITER='\n';
+
+
+-- create storage integration for snowpipe
+
+CREATE OR REPLACE storage INTEGRATION s3_spipe__integration
+      TYPE = EXTERNAL_STAGE
+      STORAGE_PROVIDER = S3
+      ENABLED = TRUE
+      STORAGE_AWS_ROLE_ARN = 'arn:aws:iam::972775291844:role/s3_accessrole'
+      STORAGE_ALLOWED_LOCATIONS = ('s3://snowbkt2025/');
+
+
+--Create an S3 Stage
+
+
+CREATE OR REPLACE STAGE emp_stage
+URL='s3://snowbkt2025/'
+FILE_FORMAT = csv_format_snowpipe
+STORAGE_INTEGRATION = s3_spipe__integration;
+
+--Create Snowpipe with AUTO_INGEST = TRUE
+
+CREATE OR REPLACE PIPE emp_snow_pipe
+AUTO_INGEST = TRUE
+AS
+COPY INTO emp_pipe
+FROM @emp_stage
+FILE_FORMAT = (FORMAT_NAME = csv_format_snowpipe)
+ON_ERROR = 'CONTINUE';
+
+
+DESC PIPE emp_snow_pipe; --
+
+SELECT COUNT(*) FROM emp_pipe;
+
+SELECT SYSTEM$PIPE_STATUS('emp_snow_pipe'); --2025-11-17T23:13:30.042Z
+
+SELECT * FROM emp_pipe;
+
+truncate table  emp_pipe;

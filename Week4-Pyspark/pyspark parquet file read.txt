@@ -1,0 +1,29 @@
+# ============================================================
+# PySpark Script to Read a Parquet File 
+# ============================================================
+
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import col
+
+# ------------------------------------------------------------
+# 1️⃣ Create SparkSession
+# ------------------------------------------------------------
+spark = SparkSession.builder \
+    .appName("Read Parquet Employee Data") \
+    .master("local[*]") \
+    .getOrCreate()
+
+print("✅ SparkSession created successfully")
+
+# ------------------------------------------------------------
+# 2️⃣ Read the Parquet File
+# ------------------------------------------------------------
+# Update this path to where your parquet file is located
+parquet_path = "C:/SRC_FILES/sample1.parquet"
+
+df = spark.read.parquet(parquet_path)
+print("✅ Parquet file read successfully")
+
+# ------------------------------------------------------------
+# 3️⃣ Display Data and Schema
+# ------------------------------------------

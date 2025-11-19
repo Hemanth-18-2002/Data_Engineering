@@ -1,0 +1,24 @@
+using the below given files , create snowflake tables relevant to each type of  internal and external stages
+
+Weather_dataset_1.csv
+
+Internal stages
+
+Named internal stage
+user stage 
+table stage
+
+External stage:
+
+using extrenal stages write the file cust1.csv   into s3 storage and load the data into snowflake table customer_balance.
+
+
+Snowpipe:
+
+Implement the real time streaming using snowpipe for the below files and provided necessary screenshots for each file loading counts ...
+
+file names: cust1.csv,cust2.csv,cust3,csv
+
+
+
+

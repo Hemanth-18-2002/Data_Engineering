@@ -1,0 +1,26 @@
+1.Calculate the product of elements in a list using a for loop:
+2.Print numbers in reverse from 10 to 1 using a for loop:
+3.Find the largest number in a list using a for looP
+   [3, 9, 1, 6, 2, 8]
+4.Print all uppercase letters in a string using a for loop: "Hello World"
+5.Find the first occurrence of a number in a list using a while loop:
+6.Print numbers in a list until a negative number is encountered using a while loop: [1, 4, 6, 8, 10, -3, 5, 7]
+7.Print numbers from 1 to 10. If a number is even, break the loop using a for loop and else clause:
+
+8.Draw below pattern
+Enter the row size for the pattern: 5
+* * * * * 
+* * * * 
+* * * 
+* * 
+* 
+
+9.draw below pattern
+
+Enter the row size for the pattern: 5
+* * * * * 
+*       * 
+*       * 
+*       * 
+* * * * * 
+

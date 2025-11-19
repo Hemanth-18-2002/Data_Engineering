@@ -1,0 +1,61 @@
+Q1️⃣ — Pure Function (Sum of Two Numbers)
+
+Write a function sum that takes two integers and returns their sum.
+Make sure it is pure.
+
+Expected Output:
+
+sum(4, 6) → 10
+
+Q2️⃣ — Impure Function (Counter Update)
+
+Create a variable count initialized to 0.
+Write a function increment() that increases count by 1 every time it’s called, and returns the updated value.
+
+
+Expected Output:
+
+increment() → 1  
+increment() → 2  
+increment() → 3
+
+Q3️⃣ — Impure Function (Random Number Generator)
+
+Write a function getRandomNumber() that returns a random number between 1 and 100.
+
+
+Expected Output:
+
+getRandomNumber() → 57  
+getRandomNumber() → 82
+
+
+Q4️⃣ — Pure Function (cube of a Number)
+
+Write a function cube that returns the square of a given number.
+Verify it gives the same output for the same input every time.
+
+Expected Output:
+
+cube(5) → 125
+cube(5) → 125
+
+Q5️⃣ — Impure Function (Print Greeting)
+
+Write a function greetUser(name: String) that prints a greeting message like:
+
+Hello, Rajesh!
+
+
+Q6. Write a pure + impure combination:
+
+def pureAdd(a: Int, b: Int): Int → returns sum (pure)
+
+def displaySum(a: Int, b: Int): Unit → prints result (impure)
+
+Q7.
+
+using array [1,2,3,4], try to access element 100 and handle the exceptions using object oriented aproach(TRY-catch-Finally),
+Functional programming approach (TRY-success-failure and Options).
+
+

@@ -1,0 +1,148 @@
+1.
+
+input:
+
+data = [
+(2021, 1, "US", 5000),
+(2021, 1, "EU", 4000),
+(2021, 2, "US", 5500),
+(2021, 2, "EU", 4500),
+(2021, 3, "US", 6000),
+(2021, 3, "EU", 5000),
+(2021, 4, "US", 7000),
+(2021, 4, "EU", 6000),
+]
+
+output:
+
+
++----+-------+----+----+
+|year|quarter| EU| US|
++----+-------+----+----+
+|2021| 2|4500|5500|
+|2021| 1|4000|5000|
+|2021| 3|5000|6000|
+|2021| 4|6000|7000|
++----+-------+----+----+
+
+2.
+
+input:
+
++----+-------+----+----+
+|year|quarter| EU| US|
++----+-------+----+----+
+|2021| 2|4500|5500|
+|2021| 1|4000|5000|
+|2021| 3|5000|6000|
+|2021| 4|6000|7000|
++----+-------+----+----+
+
+output:
+
++----+-------+------+-------+
+|year|quarter|region|revenue|
++----+-------+------+-------+
+|2021| 2| EU| 4500|
+|2021| 2| US| 5500|
+|2021| 1| EU| 4000|
+|2021| 1| US| 5000|
+|2021| 3| EU| 5000|
+|2021| 3| US| 6000|
+|2021| 4| EU| 6000|
+|2021| 4| US| 7000|
++----+-------+------+-------+
+
+3.
+
++----+----+
+| a| b|
++----+----+
+| 1|null|
+|null| 2|
+| 3| 4|
+| 5|null|
++----+----+
+
+output:
+
++---+---+
+| a| b|
++---+---+
+| 1| 0|
+| 0| 2|
+| 3| 4|
+| 5| 0|
++---+---+
+
+4.
+
+input
+
++------------+-------------+
+| Name| City|
++------------+-------------+
+| John Doe| NEW YORK|
+| Jane Doe| LOS ANGELES|
+|Mike Johnson| CHICAGO|
+| Sara Smith|SAN FRANCISCO|
++------------+-------------+
+
+output
+
++------------+-------------+-------------+
+| Name| City| City_lower|
++------------+-------------+-------------+
+| John Doe| NEW YORK| new york|
+| Jane Doe| LOS ANGELES| los angeles|
+|Mike Johnson| CHICAGO| chicago|
+| Sara Smith|SAN FRANCISCO|san francisco|
++------------+-------------+-------------+
+
+5.convert PySpark data frame to pandas dataframe
+
++------------+-------------+
+| Name| City|
++------------+-------------+
+| John Doe| NEW YORK|
+| Jane Doe| LOS ANGELES|
+|Mike Johnson| CHICAGO|
+| Sara Smith|SAN FRANCISCO|
++------------+-------------+
+
+output
+
+Name City
+0 John Doe NEW YORK
+1 Jane Doe LOS ANGELES
+2 Mike Johnson CHICAGO
+3 Sara Smith SAN FRANCISC
+
+6.How to cache PySpark DataFrame or objects and delete cache?
+
+7.
+
++---------+--------+--------+
+|FirstName|LastName| City|
++---------+--------+--------+
+| John| Doe| null|
+| null| Smith|New York|
+| Mike| Smith| null|
+| Anna| Smith| Boston|
+| null| null| null|
++---------+--------+--------+
+
+output:
+
+Missing values in FirstName: 40.0%
+Missing values in LastName: 20.0%
+Missing values in City: 60.0%
+
+
+
+8. create a Dataset with employees information with structure empid,first_name,last_name,full_name,PhnoneNO,Email_id,Location,Org_name,Dept_id,Salary fields.
+
+9. Create a dataframe for employees with previous columns mentioned and convert into dataset
+
+10.Create a Customers json dataset using Customers Dataset and read the data from json dataset.
+

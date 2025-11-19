@@ -1,0 +1,35 @@
+draw below pattern using loops
+
+
+1. Enter the row size for the pattern: 5
+* * * * * 
+* * * * 
+* * * 
+* * 
+* 
+
+2.Enter the row size for the pattern: 5
+* * * * * * * * * 
+  * * * * * * * 
+    * * * * * 
+      * * * 
+        * 
+
+3. hallo square pattern
+
+Enter the row size for the pattern: 5
+* * * * * 
+*       * 
+*       * 
+*       * 
+* * * * * 
+
+4. Hollow Right-Angled Triangle Pattern 
+
+Enter the row size for the pattern: 5
+* 
+* * 
+*   * 
+*     * 
+* * * * * 
+

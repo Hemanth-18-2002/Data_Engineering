@@ -1,0 +1,86 @@
+Q1.asic Inheritance
+
+
+Create a base class Animal with a method sound().
+Create two subclasses Dog and Cat that override sound().
+
+Expected Output:
+
+Dog barks
+Cat meows
+
+Q2. Multi-Level Inheritance
+
+
+Create a base class Person, derived class Employee, and another derived class Manager.
+Each should display details relevant to its level.
+
+Q3. Method Overriding
+
+
+Create a class Vehicle with a method fuelType().
+Create subclass Car and override the method to print "Petrol".
+
+Q4. Abstract Class
+
+
+Define an abstract class Shape with abstract methods area() and perimeter().
+Create subclasses Rectangle and Circle that implement these methods.
+
+Q5. Trait Example
+
+
+Create a trait Printable with a method printInfo().
+Create a class Document that mixes in the trait and implements the method.
+
+Q6. Multiple Traits
+
+
+Create two traits:
+
+Readable (method read())
+
+Writable (method write())
+
+Create a class File that implements both traits.
+
+Q7. Trait with Concrete and Abstract Methods
+
+
+Create a trait Logger with:
+
+an abstract method log(msg: String)
+
+a concrete method info() that calls log()
+
+Create a class ConsoleLogger that implements log().
+
+Q8. Abstract + Trait Combination
+
+
+Create an abstract class Appliance (method turnOn()).
+Create a trait Rechargeable (method charge()).
+Create a subclass SmartPhone that extends Appliance and mixes Rechargeable.
+
+Q9. Hierarchical Inheritance
+
+
+Create a class Shape → subclasses Square, Triangle, Circle.
+Each should have its own area() method.
+
+Q10. Employee Management System
+
+
+Create an abstract class Employee with:
+
+Fields: id, name, salary
+
+Abstract method calculateBonus()
+
+Subclasses:
+
+PermanentEmployee
+
+ContractEmployee
+
+Each implements bonus calculation differently and prints details.

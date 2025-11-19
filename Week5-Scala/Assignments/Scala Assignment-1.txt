@@ -1,0 +1,27 @@
+1.Create a program that defines:
+
+an immutable variable for your name,
+
+a mutable variable for your age,
+
+2.Type Inference and Explicit Type Declaration
+
+
+Declare one variable with type inference and another with explicit type.
+Print their types using .getClass.
+
+3.Swap two numbers without using a third variable
+
+4.Take an Int, convert it to Double, Long, and String.
+
+5.Create variables for price and quantity, calculate total cost, and display it using string interpolation.
+
+6.Create an integer variable age and use a Boolean expression to check if the person is an adult.
+
+7.Use a val to define a constant for Pi and calculate area of a circle with radius 5.
+
+8.Declare two strings and concatenate them in three different ways.
+
+9.Create variables of different numeric types (Int, Long, Float, Double) and print their maximum values.
+
+10.Use a block expression to calculate factorial of 5.

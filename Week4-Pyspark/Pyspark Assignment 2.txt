@@ -1,0 +1,266 @@
+1.
+
+Input:
+
++------+-----+-----+
+| Name|Col_1|Col_2|
++------+-----+-----+
+| apple| 3| 5|
+|banana| 1| 10|
+|orange| 2| 8|
++------+-----+-----+
+
++------+-----+-----+
+| Name|Col_1|Col_3|
++------+-----+-----+
+| apple| 3| 5|
+|banana| 1| 15|
+| grape| 4| 6|
++------+-----+-----+
+
+output:
+
++------+-----+-----+
+| Name|Col_1|Col_2|
++------+-----+-----+
+| apple| 3| 5|
+|banana| 1| 10|
+|orange| 2| 8|
+| apple| 3| 5|
+|banana| 1| 15|
+| grape| 4| 6|
++------+-----+-----+
+
+2.
+
+Input:
+
+
++--------------------------+
+|value |
++--------------------------+
+|buying books at amazom.com|
+|rameses@egypt.com |
+|matt@t.co |
+|narendra@modi.com |
++--------------------------+
+
+Output:
+
++-----------------+
+| value|
++-----------------+
+|rameses@egypt.com|
+| matt@t.co|
+|narendra@modi.com|
++-----------------+
+
+
+3. 
+
+input:
+
+
++----+-------+------+-------+
+|year|quarter|region|revenue|
++----+-------+------+-------+
+|2021| 1| US| 5000|
+|2021| 1| EU| 4000|
+|2021| 2| US| 5500|
+|2021| 2| EU| 4500|
+|2021| 3| US| 6000|
+|2021| 3| EU| 5000|
+|2021| 4| US| 7000|
+|2021| 4| EU| 6000|
++----+-------+------+-------+
+
+output:
+
++----+-------+----+----+
+|year|quarter| EU| US|
++----+-------+----+----+
+|2021| 2|4500|5500|
+|2021| 1|4000|5000|
+|2021| 3|5000|6000|
+|2021| 4|6000|7000|
++----+-------+----+----+
+
+4.replace missing spaces in a string with the least frequent character?
+
+input
+
++-----------------+
+| string|
++-----------------+
+|dbc deb abed gade|
++-----------------+
+
+output:
+
++-----------------+-----------------+
+| string| modified_string|
++-----------------+-----------------+
+|dbc deb abed gade|dbccdebcabedcgade|
++-----------------+-----------------+
+
+5. check if a dataframe has any missing values and count of missing values in each column?
+
+input
+
++----+-----+----+
+|Name|Value| id|
++----+-----+----+
+| A| 1|null|
+| B| null| 123|
+| B| 3| 456|
+| D| null|null|
++----+-----+----+
+
+output
+
+True
+{'Name': 0, 'Value': 2, 'id': 2}
+
+
+6.filter every nth row in a dataframe
+
++-------+------+
+| Name|Number|
++-------+------+
+| Alice| 1|
+| Bob| 2|
+|Charlie| 3|
+| Dave| 4|
+| Eve| 5|
+| Frank| 6|
+| Grace| 7|
+| Hannah| 8|
+| Igor| 9|
+| Jack| 10|
+
+output
+
++----+------+---+
+|Name|Number| rn|
++----+------+---+
+| Eve| 5| 5|
+|Jack| 10| 10|
+
+7.to get the positions where values of two columns match?
+
+input:
+
+
++-----+-----+
+|Name1|Name2|
++-----+-----+
+| John| John|
+| Lily| Lucy|
+| Sam| Sam|
+| Lucy| Lily|
++-----+-----+
+
+output:
+
++-----+-----+-----+
+|Name1|Name2|Match|
++-----+-----+-----+
+| John| John| true|
+| Lily| Lucy|false|
+| Sam| Sam| true|
+| Lucy| Lily|false|
+
+
+8.  create lags and leads of a column by group in a dataframe?
+
+input:
+
++----------+------+-----+
+| Date| Store|Sales|
++----------+------+-----+
+|2023-01-01|Store1| 100|
+|2023-01-02|Store1| 150|
+|2023-01-03|Store1| 200|
+|2023-01-04|Store1| 250|
+|2023-01-05|Store1| 300|
+|2023-01-01|Store2| 50|
+|2023-01-02|Store2| 60|
+|2023-01-03|Store2| 80|
+|2023-01-04|Store2| 90|
+|2023-01-05|Store2| 120|
++----------+------+-----+
+
+output:
+
+
++----------+------+-----+---------+----------+
+| Date| Store|Sales|Lag_Sales|Lead_Sales|
++----------+------+-----+---------+----------+
+|2023-01-01|Store1| 100| null| 150|
+|2023-01-02|Store1| 150| 100| 200|
+|2023-01-03|Store1| 200| 150| 250|
+|2023-01-04|Store1| 250| 200| 300|
+|2023-01-05|Store1| 300| 250| null|
+|2023-01-01|Store2| 50| null| 60|
+|2023-01-02|Store2| 60| 50| 80|
+|2023-01-03|Store2| 80| 60| 90|
+|2023-01-04|Store2| 90| 80| 120|
+|2023-01-05|Store2| 120| 90| null|
++----------+------+-----+---------+----------+
+
+
+9.get the frequency of unique values in the entire dataframe?
+
+input:
+
++-------+-------+-------+
+|Column1|Column2|Column3|
++-------+-------+-------+
+| 1| 2| 3|
+| 2| 3| 4|
+| 1| 2| 3|
+| 4| 5| 6|
+| 2| 3| 4|
++-------+-------+-------+
+
+output:
+
++-------------+-----+
+|single_column|count|
++-------------+-----+
+| 3| 4|
+| 2| 4|
+| 4| 3|
+| 1| 2|
+| 5| 1|
+| 6| 1|
++-------------+-----+
+
+ 10. reverse the rows of a dataframe
+
+input:
+
++-----+-----+-----+-----+
+|col_1|col_2|col_3|col_4|
++-----+-----+-----+-----+
+| 1| 2| 3| 4|
+| 2| 3| 4| 5|
+| 3| 4| 5| 6|
+| 4| 5| 6| 7|
++-----+-----+-----+-----+
+
+output:
+
+
++-----+-----+-----+-----+
+|col_1|col_2|col_3|col_4|
++-----+-----+-----+-----+
+| 4| 5| 6| 7|
+| 3| 4| 5| 6|
+| 2| 3| 4| 5|
+| 1| 2| 3| 4|
++-----+-----+-----+-----+
+
+
+
+

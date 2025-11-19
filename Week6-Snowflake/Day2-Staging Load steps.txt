@@ -1,0 +1,243 @@
+
+Download the .msi installer from the SnowSQL download page and run it (usual Windows installer). After install snowsql.exe is on your PATH.
+
+verify install  : snowsql --version
+
+
+change the config file paramters for snowsql conn in the path C:\Users\Rajesh\.snowsql
+
+[connections.my_example_connection]
+account = "SSESBSY-ZA54475"
+user = "REVDEMO"
+password = "xxxxxxx"
+role = "ACCOUNTADMIN"
+warehouse = "<none selected>"
+database = "<none selected>"
+schema = "<none selected>"
+
+
+
+quick connect (safe test)
+
+
+snowsql -a <your_account> -u <your_username>
+# e.g.
+snowsql -a abc12345 -u rajesh.kumar
+
+
+
+snowsql -a PAZHOHN-EN94109
+
+user name
+
+pwd
+
+
+
+===========================================================
+
+
+
+Staging Load strategies:
+
+Internal named stage
+
+1. CREATE TABLE sales(id INT, product STRING, amount DECIMAL(10,2));
+
+2.INSERT INTO sales VALUES (1, 'Keyboard', 120.50);
+
+3.SELECT * FROM sales;
+
+4.CREATE OR REPLACE STAGE my_stage
+                                       FILE_FORMAT = (TYPE = 'CSV' SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY='"');
+
+5.PUT file://C:\SRC_FILES\sales1.csv @my_stage;
+
+6.SHOW STAGES;
+
+7.LIST @my_stage;
+
+8.CREATE OR REPLACE TABLE sales (
+                                         id INT,
+                                         product STRING,
+                                         category STRING,
+                                         quantity INT,
+                                         price FLOAT,
+                                         sale_date DATE,
+                                         region STRING
+                                       );
+
+                                       COPY INTO sales
+                                       FROM @my_stage
+                                       FILE_FORMAT = (TYPE = 'CSV' SKIP_HEADER = 1 FIELD_OPTIONALLY_ENCLOSED_BY='"');
+
+9.SELECT * FROM SALES;
+
+
+------------------
+
+json load
+
+1.CREATE OR REPLACE TABLE sales_raw (
+                                           data VARIANT
+                                       );
+
+2.CREATE OR REPLACE STAGE my_json_stage;
+
+3.COPY INTO sales_raw    FROM @my_json_stage    FILE_FORMAT = (TYPE = 'JSON');
+
+4.PUT file://C:\SRC_FILES\sales.json @my_json_stage AUTO_COMPRESS=TRUE;
+
+5.LIST @my_json_stage
+
+6.SELECT * FROM SALES_RAW;
+
+------------------------------
+
+Stage loading using user stages:
+
+1.CREATE OR REPLACE TABLE sales_user_stage (
+                                         id INT,
+                                         product STRING,
+                                         category STRING,
+                                         quantity INT,
+                                         price FLOAT,
+                                         sale_date DATE,
+                                         region STRING
+                                       );
+
+
+
+
+2.COPY INTO sales_user
+                                       FROM @~
+                                       FILE_FORMAT = (TYPE='CSV' SKIP_HEADER=1 FIELD_OPTIONALLY_ENCLOSED_BY='"');
+
+3.SELECT * FROM SALES_USER_STAGE;
+
+-------------------------------------------
+
+data loading using TABLE Stages
+
+1.CREATE OR REPLACE TABLE sales_table_stage (
+                                         id INT,
+                                         product STRING,
+                                         category STRING,
+                                         quantity INT,
+                                         price FLOAT,
+                                         sale_date DATE,
+                                         region STRING
+                                       );
+
+2.PUT file://C:\SRC_FILES\sales_user.csv @%sales_table_stage AUTO_COMPRESS=TRUE;
+
+3.COPY INTO sales_table_stage
+                                       FROM @%sales_table_stage
+                                       FILE_FORMAT = (TYPE='CSV' SKIP_HEADER=1 FIELD_OPTIONALLY_ENCLOSED_BY='"');
+
+
+---------------------------------------------------
+
+data loading using internal stages
+
+1.CREATE OR REPLACE STAGE my_internal_stage;
+
+2.PUT file://C:\SRC_FILES\sales_user.csv @my_internal_stage AUTO_COMPRESS=TRUE;
+
+3.CREATE OR REPLACE TABLE sales_named_stage (
+                                         id INT,
+                                         product STRING,
+                                         category STRING,
+                                         quantity INT,
+                                         price FLOAT,
+                                         sale_date DATE,
+                                         region STRING
+                                       );
+
+4.COPY INTO sales_named_stage
+                                       FROM @my_internal_stage
+                                       FILE_FORMAT = (TYPE='CSV' SKIP_HEADER=1 FIELD_OPTIONALLY_ENCLOSED_BY='"');
+
+5.SELECT * FROM sales_named_stage;
+
+------------------------------------------------------
+
+SQL Script to load data using all the internal stages - user/table/named internal stages
+
+!source C:\src_files\load_sales_user_data.sql
+
+------------------------------------------------------
+
+Snowpipe
+
+1. CREATE OR REPLACE STAGE my_pipe_stage FILE_FORMAT = (TYPE='CSV' SKIP_HEADER=1 FIELD_OPTIONALLY_ENCLOSED_BY='"');
+
+2. PUT file://C:\src_files\sales_user.csv @my_pipe_stage AUTO_COMPRESS=TRUE;
+
+
+3.ALTER PIPE sales_pipe_auto REFRESH; -- for continuous load after some changes to file
+
+4.SELECT * FROM sales_pipe;
+
+5.show PIPES;
+
+using s3
+
+1.CREATE OR REPLACE TABLE sales (
+                                         id INT,
+                                         product STRING,
+                                         category STRING,
+                                         quantity INT,
+                                         price FLOAT,
+                                         sale_date DATE,
+                                         region STRING
+                                       );
+
+2.Create a File Format
+
+CREATE OR REPLACE FILE FORMAT csv_format
+TYPE = 'CSV'
+FIELD_DELIMITER = ','
+SKIP_HEADER = 1
+NULL_IF = ('','NULL');
+
+
+3.Create an S3 Stage
+
+CREATE OR REPLACE STAGE sales_stage
+URL='s3://mybucket/sales_data/'
+FILE_FORMAT = csv_format
+STORAGE_INTEGRATION = my_s3_int;
+
+4.Create Snowpipe with AUTO_INGEST = TRUE
+
+CREATE OR REPLACE PIPE sales_pipe
+AUTO_INGEST = TRUE
+AS
+COPY INTO sales_data
+FROM @sales_stage
+FILE_FORMAT = (FORMAT_NAME = csv_format)
+ON_ERROR = 'CONTINUE';
+
+
+5.check Snowpipe loads:
+
+SELECT *
+FROM table(information_schema.pipe_usage_history)
+ORDER BY start_time DESC;
+
+Check table:
+
+SELECT COUNT(*) FROM sales_data;
+
+
+
+
+
+
+
+
+
+
+
+

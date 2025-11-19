@@ -1,0 +1,95 @@
+Assignment: Employee Management  using Inheritance
+
+Create a program that models an organization’s employee hierarchy using inheritance.
+
+
+Requirements:
+
+Base Class → Employee
+
+Attributes:
+
+emp_id
+
+name
+
+salary
+
+Methods:
+
+display_info() → prints basic employee details.
+
+calculate_bonus() → returns 5% of salary (default bonus).
+
+------------
+define below derived classes;
+
+
+Derived Class 1 → Developer
+
+Inherits from Employee
+
+Additional Attribute:
+
+programming_language
+
+Methods:
+
+Override calculate_bonus() → 10% of salary.
+
+Add show_projects() → displays assigned projects.
+
+----------------------
+
+Derived Class 2 → Manager
+
+Inherits from Employee
+
+Additional Attributes:
+
+team_size
+
+department
+
+Methods:
+
+Override calculate_bonus() → 15% of salary.
+
+assign_task() → prints a message about task assignment.
+
+----------------------------------
+
+Derived Class 3 → Intern
+
+Inherits from Employee
+
+Additional Attribute:
+
+duration (in months)
+
+Methods:
+
+Override calculate_bonus() → Fixed ₹1000 bonus.
+
+extend_internship() → increases duration.
+
+==========================
+
+USING ABOVE ALL, IMPLEMENT INHERITANCE AND POLYMORPHISM
+
+and Generate BELOW EXPECTED OUTPOUT:
+
+
+Employee ID: 101, Name: Neha, Salary: ₹80000
+Bonus: ₹8000.0
+----------------------------------------
+Employee ID: 102, Name: Raj, Salary: ₹120000
+Bonus: ₹18000.0
+----------------------------------------
+Employee ID: 103, Name: Amit, Salary: ₹15000
+Bonus: ₹1000
+----------------------------------------
+Neha is working on Python-based backend projects.
+Manager Raj assigned tasks to 10 team members in IT.
+Internship extended. New duration: 8 months.
+

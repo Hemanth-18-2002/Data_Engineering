@@ -1,0 +1,85 @@
+1.Create a class Person with attributes name and age.
+Add a method greet() that prints “Hello, my name is ___ and I am ___ years old.”
+
+Expected Output:
+
+Hello, my name is abc and I am 25 years old.
+
+2.Create a class Rectangle that takes length and breadth in its primary constructor and calculates area and perimeter.
+
+Expected Output:
+
+Area = 50
+Perimeter = 30
+
+
+3.Create a class Book with primary constructor (title: String, author: String) and auxiliary constructor that takes only title (default author = "Unknown").
+
+Expected Output:
+
+Book: Scala Basics by John
+Book: Functional Scala by Unknown
+
+4.Class with Methods (Bank Account)
+
+Task:
+Create a class BankAccount with:
+
+balance as a variable
+
+methods deposit(), withdraw(), and checkBalance()
+
+Perform a few transactions and print balance after each.
+
+5.Singleton Object
+
+
+Create a singleton object MathUtils with methods:
+
+square(x: Int)
+
+cube(x: Int)
+
+Call them from a main method.
+
+Expected Output:
+
+Square of 5 = 25
+Cube of 3 = 27
+
+
+6.Companion Object
+
+
+Create a class Student (private name) and a companion object with a create() method that returns a new Student instance.
+
+7.Create a case class Employee(id: Int, name: String)
+Create two employees and use copy() to clone one with a different name.
+
+Expected Output:
+
+Employee(1, Raj)
+Employee(1, Kumar)
+
+8.Create a class Circle with field radius.
+Add methods area() and perimeter().
+
+Expected Output:
+
+Area = 78.5
+Perimeter = 31.4
+
+9.Class with Inheritance
+
+
+Create a base class Vehicle (field: brand) and derived class Car (fields: brand, model).
+Car should have a method display() printing both values.
+
+
+10.Create a class Student with:
+
+Fields: name, rollNo, marks
+
+Method: displayDetails()
+
+Object StudentApp to create 3 students and display all details.

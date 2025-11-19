@@ -1,0 +1,6 @@
+customer_id,name,dob,email,account_open_date,balance,country_code
+101,John Doe,15-06-1985,john.doe@mail.com,01-09-2012,12500.75,US
+102,Jane Lee,22-11-1990,,18-02-2015,8400,US
+103,,30-03-1975,ann.smith@mail.com,23-07-2014,-300,CA
+104,Mark Chan,05-01-1989,mark.chan@email.com,,10200.5,UK
+101,John Doe,15-06-1985,john.duplicate@mail.com,01-09-2012,12500.75,US
